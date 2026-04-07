@@ -1,0 +1,43 @@
+.form-container {
+    padding: 1px 20px 20px 20px;
+    text-align: center;
+    background-color:#dcdcdc;
+    height: 750px;
+    width: 700px;
+    margin: 50px 0px 0px 150px;
+}
+
+.form-box{
+    padding: 20px 20px 20px 20px;
+    text-align: left;
+    background-color:#ffffff;
+    height: 550px;
+    width: 500px;
+    margin: 25px 0px 0px 80px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+  
+.submit-btn {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+
+label {
+    margin-bottom: 8px;
+}
+
+select {
+    padding: 6px 10px;
+    height: 25px;
+    font-size: 10px;
+}
