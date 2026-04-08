@@ -1,19 +1,25 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
 .form-container {
     padding: 1px 20px 20px 20px;
     text-align: center;
     background-color:#dcdcdc;
-    height: 750px;
     width: 700px;
-    margin: 50px 0px 0px 150px;
 }
 
 .form-box{
-    padding: 20px 20px 20px 20px;
+    padding: 20px;
     text-align: left;
     background-color:#ffffff;
-    height: 550px;
+    min-height: 550px;
     width: 500px;
-    margin: 25px 0px 0px 80px;
+    margin: 25px auto 0 auto;
 }
 
 .form-group {

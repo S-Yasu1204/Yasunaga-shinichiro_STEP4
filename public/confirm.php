@@ -17,8 +17,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $question = $_POST["question"] ?? '';
   $gender   = $_POST["gender"] ?? '';
 
-  if (!preg_match('/^[ぁ-んァ-ヶー一-龥々]+$/u', $name)) {
-      $errors[] = '名前はひらがな、カタカナ、漢字のみで入力してください。';
+  if (!preg_match('/^[ぁ-んァ-ヶー一-龥々a-zA-Z\s]+$/u', $name)) {
+      $errors[] = '名前はひらがな、カタカナ、漢字、英字のみで入力してください。';
   }
 
   if (!is_numeric($age) || $age < 0 || $age > 150) {
@@ -34,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   }
 
   if (!preg_match('/^[ぁ-んァ-ヶー一-龥々a-zA-Z0-9０-９\-\s]+$/u', $address)) {
-      $errors[] = '住所はひらがな、カタカナ、漢字、英字のみで入力してください。';
+      $errors[] = '住所はひらがな、カタカナ、漢字、英字、数字、のみで入力してください。';
   }
 }
 ?>
@@ -52,13 +52,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php if ($_SERVER["REQUEST_METHOD"] === "POST"): ?>
         <?php if (!empty($errors)): ?>
             <div style="color: red;">
-                <h2>入力エラーがあります：</h2>
+                <h2>入力エラーがあります</h2>
                 <ul>
                     <?php foreach ($errors as $error): ?>
                         <li><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></li>
                     <?php endforeach; ?>
                 </ul>
-                <p><a href="javascript:history.back()">入力画面へ戻る</a></p>
+                <button type="button" onclick="history.back()" class="submit-btn" style="background-color: #007bff;">
+        入力画面に戻って修正する</button>
             </div>
         <?php else: ?>
             <p>名前：<?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></p>
